@@ -13,7 +13,11 @@
     "test": "turbo test",
     "backend:seed": "turbo seed --filter=@dtc/backend",
     "backend:dev": "turbo dev --filter=@dtc/backend",
-    "storefront:dev": "turbo dev --filter=@dtc/storefront"
+    "storefront:dev": "turbo dev --filter=@dtc/storefront",
+    "e2e": "playwright test",
+    "e2e:list": "playwright test --list",
+    "e2e:typecheck": "tsc -p qa/e2e/tsconfig.json",
+    "e2e:report": "playwright show-report qa/e2e/playwright-report"
   },
   "pnpm": {
     "overrides": {
@@ -24,11 +28,14 @@
   },
   "devDependencies": {
     "@medusajs/eslint-plugin": "2.25.0",
+    "@playwright/test": "1.66.1",
+    "@types/node": "^22.20.5",
     "eslint": "^9.39.4",
     "jiti": "^2.7.0",
     "prettier": "^3.2.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "turbo": "^2.0.14"
+    "turbo": "^2.0.14",
+    "typescript": "^6.0.3"
   }
 }

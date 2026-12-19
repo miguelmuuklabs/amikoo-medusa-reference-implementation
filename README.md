@@ -1,188 +1,155 @@
-<p align="center">
-  <a href="https://www.medusajs.com">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://user-images.githubusercontent.com/59018053/229103275-b5e482bb-4601-46e6-8142-244f531cebdb.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://user-images.githubusercontent.com/59018053/229103726-e5b529a3-9b3f-4970-8a1f-c6af37f087bf.svg">
-    <img alt="Medusa logo" src="https://user-images.githubusercontent.com/59018053/229103726-e5b529a3-9b3f-4970-8a1f-c6af37f087bf.svg">
-    </picture>
-  </a>
-</p>
-<h1 align="center">
-  Medusa DTC Starter
-</h1>
+# Amikoo Testing Factory — Medusa Reference Implementation
 
-<h4 align="center">
-  <a href="https://docs.medusajs.com">Documentation</a> |
-  <a href="https://www.medusajs.com">Website</a>
-</h4>
+A practical implementation of Amikoo Testing Factory on a real-world ecommerce application powered by Medusa, Next.js, PostgreSQL and Playwright.
 
-<p align="center">
-  Building blocks for digital commerce
-</p>
-<p align="center">
-  <a href="https://github.com/medusajs/medusa/blob/develop/LICENSE">
-    <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="Medusa is released under the MIT license." />
-  </a>
-  <a href="https://circleci.com/gh/medusajs/medusa">
-    <img src="https://circleci.com/gh/medusajs/medusa.svg?style=shield" alt="Current CircleCI build status." />
-  </a>
-  <a href="https://github.com/medusajs/medusa/blob/develop/CONTRIBUTING.md">
-    <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat" alt="PRs welcome!" />
-  </a>
-    <a href="https://www.producthunt.com/posts/medusa"><img src="https://img.shields.io/badge/Product%20Hunt-%231%20Product%20of%20the%20Day-%23DA552E" alt="Product Hunt"></a>
-  <a href="https://discord.gg/xpCwq3Kfn8">
-    <img src="https://img.shields.io/badge/chat-on%20discord-7289DA.svg" alt="Discord Chat" />
-  </a>
-  <a href="https://twitter.com/intent/follow?screen_name=medusajs">
-    <img src="https://img.shields.io/twitter/follow/medusajs.svg?label=Follow%20@medusajs" alt="Follow @medusajs" />
-  </a>
-</p>
+## Purpose
 
-# Medusa DTC Starter
+Demonstrate how specialized QA agents support the software testing lifecycle, from application understanding and test planning to automation, failure analysis, coverage assessment and test migration.
 
-A production-ready monorepo starter for direct-to-consumer ecommerce stores powered by Medusa and Next.js. Includes a fully featured storefront with product browsing, cart, checkout, customer accounts, and order management.
+This project provides a reusable environment for engineers who want to explore Amikoo beyond isolated test-generation examples.
 
-## Features
+## Capabilities demonstrated
 
-- All of [Medusa's commerce features](https://docs.medusajs.com/resources/commerce-modules)
-- Multi-region support with automatic country detection
-- Product catalog with variant selection
-- Cart with promotion codes
-- Multi-step checkout with shipping and payment
-- Customer accounts with order history and address management
-- Order transfer between accounts
+- Repository and frontend exploration
+- Requirements traceability and test planning
+- Playwright automation with TypeScript
+- Reusable Page Objects and fixtures
+- Local execution and failure evidence
+- Test triage and repair
+- Assertion-based coverage assessment
+- Change impact analysis
+- Cypress-to-Playwright migration
+- Integrated QA orchestration
 
-## Getting Started
+## Technology stack
 
-### Deploy with Medusa Cloud
+- Medusa DTC Starter
+- Next.js
+- PostgreSQL 16
+- Redis 7
+- Docker Compose
+- Node.js 24
+- pnpm
+- Playwright
+- Claude Code
+- Amikoo Testing Factory v0.1.0
 
-The fastest way to get started is deploying with [Medusa Cloud](https://cloud.medusajs.com):
+## Getting started
 
-1. [Create a Medusa Cloud account](https://cloud.medusajs.com)
-2. Deploy this starter directly from your dashboard
-
-### Local Installation
-
-> **Prerequisites:**
->
-> - [Node.js](https://nodejs.org/) v22.22+
-> - [PostgreSQL](https://www.postgresql.org/) v15+
-> - [pnpm](https://pnpm.io/) v10+
-
-1. Clone the repository and install dependencies:
+Clone this repository:
 
 ```bash
-git clone https://github.com/medusajs/dtc-starter.git
-cd dtc-starter
-pnpm install
+git clone https://github.com/miguelmuuklabs/amikoo-medusa-reference-implementation.git
+cd amikoo-medusa-reference-implementation
+corepack enable
+pnpm install --frozen-lockfile
+docker compose up -d
 ```
 
-2. Set up environment variables for the backend:
+Copy the backend environment template:
 
 ```bash
 cp apps/backend/.env.template apps/backend/.env
 ```
 
-3. Set the database URL in `apps/backend/.env`:
+Configure the local database connection in the backend environment:
 
-```bash
-# Replace with actual database URL, make sure the database exists.
-DATABASE_URL=postgres://postgres:@localhost:5432/medusa-dtc-starter
+```dotenv
+DATABASE_URL=postgres://medusa:medusa_local@localhost:5433/medusa_reference
+REDIS_URL=redis://localhost:6380
 ```
 
-4. Run migrations (this also seeds initial store data):
+Run the database migrations and create a synthetic administrator.
+Set a private local password before running the admin creation command.
 
 ```bash
 cd apps/backend
-pnpm medusa db:migrate
-```
-
-5. Add admin user:
-
-```bash
-cd apps/backend
-pnpm medusa user -e admin@test.com -p supersecret
-```
-
-6. Start Medusa backend:
-
-```bash
-cd apps/backend
+pnpm exec medusa db:migrate
+pnpm exec medusa user -e admin@example.test -p "$LAB_ADMIN_PASSWORD"
 pnpm dev
 ```
 
-7. Open the admin dashboard at `localhost:9000/app` and log in. Retrieve your publishable API key at Settings > Publishable API key.
+Open http://localhost:9000/app and retrieve the publishable API key.
 
-8. Set up environment variables for the storefront:
+In another terminal, configure the storefront using
+apps/storefront/.env.template as a reference. Set the publishable
+API key in apps/storefront/.env.local.
 
-```bash
-cp apps/storefront/.env.template apps/storefront/.env.local
-```
-
-9. Update `apps/storefront/.env.local` with your Medusa publishable API key:
-
-```bash
-NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY=pk_6c3...
-```
-
-10. Start the storefront:
+Start the storefront:
 
 ```bash
 cd apps/storefront
 pnpm dev
 ```
 
-The storefront runs on `http://localhost:8000`.
+The storefront is available at http://localhost:8000.
 
-You can also start both the backend and storefront from the root:
+## Using Amikoo
+
+Clone the Amikoo plugin into a separate directory:
 
 ```bash
-pnpm dev
+git clone https://github.com/amikoo-ai/amikoo-testing-factory.git
 ```
 
-## Project Structure
+Launch Claude Code from this application's root using the absolute
+path of the cloned plugin:
+
+```bash
+claude --plugin-dir "/path/to/amikoo-testing-factory"
+```
+
+Invoke:
 
 ```text
-apps/
-├── backend/      # Medusa application: API routes, workflows, modules, admin extensions
-└── storefront/   # Next.js storefront (optional)
+/amikoo:amikoo-setup
 ```
 
-## Building with AI Agents
+For the integrated feature workflow:
 
-This repo is set up for AI coding agents such as Claude Code, Cursor, and Codex:
+```text
+/amikoo:amikoo-qa
+```
 
-- [`AGENTS.md`](./AGENTS.md) holds the project's commands, conventions, and off-limits paths. `CLAUDE.md` points to it.
-- Installed `@medusajs/*` packages ship their own `AGENTS.md` in `node_modules`, documenting the API of the exact version you have installed.
-- Install the [Medusa agent skills](https://docs.medusajs.com/learn/introduction/build-with-llms-ai/agentic-skills) and [MCP server](https://docs.medusajs.com/learn/introduction/build-with-llms-ai/mcp-server) for documentation-backed answers:
+Use qa/plans/product-catalog-search.md as the reference feature plan.
+
+## Running the reference tests
 
 ```bash
-claude mcp add --transport http medusa https://docs.medusajs.com/mcp
+pnpm exec playwright install chromium
+pnpm exec playwright test --project chromium-readonly --grep "product-catalog-search:|filter matching nothing"
 ```
 
-- If you deploy on [Medusa Cloud](https://cloud.medusajs.com), add the Medusa Cloud MCP server so your agent can inspect deployments, build and runtime logs, environment variables, and your store's data. It authenticates with your Medusa Cloud account:
+The recommended example is read-only. Tests that modify application
+data should only be enabled against a disposable local database.
 
-```bash
-claude mcp add --transport http medusa-cloud https://cloud.medusajs.com/mcp
-```
+## Observed integrated workflow results
 
-## Configuration
+| Metric | Result |
+|---|---:|
+| Confirmed acceptance criteria covered | 3/3 |
+| Scoped tests passed | 4/4 |
+| Stability check executions passed | 9/9 |
 
-The storefront is configured via environment variables in `apps/storefront/.env.local`:
+These results apply to the product catalog search feature.
+The broader suite is included as an exploratory engineering reference,
+not as a fully passing release suite.
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` | Publishable API key from your Medusa backend | — |
-| `NEXT_PUBLIC_MEDUSA_BACKEND_URL` | URL of your Medusa backend | `http://localhost:9000` |
-| `NEXT_PUBLIC_DEFAULT_REGION` | Default region country code | `dk` |
-| `NEXT_PUBLIC_BASE_URL` | Base URL of the storefront | `https://localhost:8000` |
-| `NEXT_PUBLIC_STRIPE_KEY` | Stripe publishable key (optional) | — |
-| `NEXT_PUBLIC_ADYEN_CLIENT_KEY` | Adyen client key (optional), when the Adyen payment provider is registered in the backend | — |
-| `NEXT_PUBLIC_ADYEN_ENVIRONMENT` | Adyen environment, `test` or `live` (optional) | `test` |
+## Project artifacts
 
-## Resources
+- qa/plans/: feature and E2E test plans
+- qa/e2e/tests/: executable Playwright tests
+- qa/e2e/pages/: reusable Page Objects
+- qa/e2e/fixtures/: test fixtures
+- qa/TEST_COVERAGE_MAP.md: assertion-based coverage assessment
 
-- [Medusa Documentation](https://docs.medusajs.com)
-- [Medusa Cloud](https://cloud.medusajs.com)
-- [Build with AI agents](https://docs.medusajs.com/learn/introduction/build-with-llms-ai)
-- [Medusa docs for LLMs (`llms.txt`)](https://docs.medusajs.com/llms.txt)
+No real credentials, database dumps or private execution reports
+are included in this repository.
+
+## Upstream project
+
+Based on Medusa DTC Starter, commit 8af0e76.
+
+Original documentation: [Medusa DTC](docs/MEDUSA_UPSTREAM.md)
+
+The original Medusa license is preserved.
